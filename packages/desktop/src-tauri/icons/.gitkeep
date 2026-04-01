@@ -1,0 +1,3 @@
+# Icons must be RGBA PNGs (not RGB-only)
+# Generate with: pnpm tauri icon <source-1024x1024-rgba.png>
+# Required files: 32x32.png, 128x128.png, 128x128@2x.png, icon.icns

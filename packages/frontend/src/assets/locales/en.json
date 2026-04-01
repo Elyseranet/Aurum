@@ -1,0 +1,98 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "search": "Search",
+    "filter": "Filter",
+    "reset": "Reset",
+    "noData": "No data available",
+    "currency": "Currency",
+    "total": "Total"
+  },
+  "auth": {
+    "login": "Log in",
+    "logout": "Log out",
+    "register": "Create account",
+    "email": "Email address",
+    "password": "Password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "No account?",
+    "alreadyAccount": "Already have an account?",
+    "loginTitle": "Welcome back",
+    "registerTitle": "Create your account",
+    "loginSubtitle": "Sign in to manage your wealth",
+    "registerSubtitle": "Start tracking your wealth today"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "banking": "Banking",
+    "accounts": "Accounts",
+    "transactions": "Transactions",
+    "expenses": "Expenses",
+    "investments": "Investments",
+    "subscriptions": "Subscriptions",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalWealth": "Total wealth",
+    "monthlyEvolution": "Monthly evolution",
+    "allocationBreakdown": "Allocation",
+    "cashflow": "Cashflow",
+    "lastUpdated": "Last updated"
+  },
+  "accounts": {
+    "title": "Accounts",
+    "add": "Add account",
+    "balance": "Balance",
+    "lastSync": "Last sync",
+    "institution": "Institution",
+    "type": "Type",
+    "types": {
+      "checking": "Checking",
+      "savings": "Savings",
+      "investment": "Investment",
+      "crypto": "Crypto",
+      "real_estate": "Real estate",
+      "loan": "Loan",
+      "credit_card": "Credit card",
+      "other": "Other"
+    }
+  },
+  "transactions": {
+    "title": "Transactions",
+    "date": "Date",
+    "label": "Label",
+    "amount": "Amount",
+    "category": "Category",
+    "account": "Account",
+    "type": "Type",
+    "types": {
+      "debit": "Debit",
+      "credit": "Credit",
+      "transfer": "Transfer",
+      "fee": "Fee",
+      "interest": "Interest",
+      "dividend": "Dividend"
+    }
+  },
+  "expenses": {
+    "title": "Expenses",
+    "summary": "Summary",
+    "byCategory": "By category",
+    "totalDebit": "Total spent",
+    "totalCredit": "Total received",
+    "period": "Period"
+  }
+}

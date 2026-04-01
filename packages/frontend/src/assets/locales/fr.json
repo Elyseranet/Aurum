@@ -1,0 +1,98 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "close": "Fermer",
+    "back": "Retour",
+    "next": "Suivant",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "reset": "Réinitialiser",
+    "noData": "Aucune donnée disponible",
+    "currency": "Devise",
+    "total": "Total"
+  },
+  "auth": {
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "register": "Créer un compte",
+    "email": "Adresse email",
+    "password": "Mot de passe",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "forgotPassword": "Mot de passe oublié ?",
+    "noAccount": "Pas de compte ?",
+    "alreadyAccount": "Déjà un compte ?",
+    "loginTitle": "Bon retour",
+    "registerTitle": "Créer votre compte",
+    "loginSubtitle": "Connectez-vous pour gérer votre patrimoine",
+    "registerSubtitle": "Commencez à suivre votre patrimoine aujourd'hui"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "banking": "Banque",
+    "accounts": "Comptes",
+    "transactions": "Transactions",
+    "expenses": "Dépenses",
+    "investments": "Investissements",
+    "subscriptions": "Abonnements",
+    "settings": "Paramètres"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "totalWealth": "Patrimoine total",
+    "monthlyEvolution": "Évolution mensuelle",
+    "allocationBreakdown": "Répartition",
+    "cashflow": "Flux financiers",
+    "lastUpdated": "Dernière mise à jour"
+  },
+  "accounts": {
+    "title": "Comptes",
+    "add": "Ajouter un compte",
+    "balance": "Solde",
+    "lastSync": "Dernière sync",
+    "institution": "Établissement",
+    "type": "Type",
+    "types": {
+      "checking": "Courant",
+      "savings": "Épargne",
+      "investment": "Investissement",
+      "crypto": "Crypto",
+      "real_estate": "Immobilier",
+      "loan": "Prêt",
+      "credit_card": "Carte de crédit",
+      "other": "Autre"
+    }
+  },
+  "transactions": {
+    "title": "Transactions",
+    "date": "Date",
+    "label": "Libellé",
+    "amount": "Montant",
+    "category": "Catégorie",
+    "account": "Compte",
+    "type": "Type",
+    "types": {
+      "debit": "Débit",
+      "credit": "Crédit",
+      "transfer": "Virement",
+      "fee": "Frais",
+      "interest": "Intérêts",
+      "dividend": "Dividende"
+    }
+  },
+  "expenses": {
+    "title": "Dépenses",
+    "summary": "Résumé",
+    "byCategory": "Par catégorie",
+    "totalDebit": "Total dépensé",
+    "totalCredit": "Total reçu",
+    "period": "Période"
+  }
+}

@@ -1,0 +1,34 @@
+node_modules/
+dist/
+.output/
+.nuxt/
+.env
+.env.local
+*.local
+
+# Tauri
+apps/desktop/src-tauri/target/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Claude
+memory/
+memory/*
+CLAUDE.md
+.claude/
+.claude/*
