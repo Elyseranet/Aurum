@@ -38,7 +38,13 @@
     "start:all": "npm run db:up && npm run dev:all",
 
     "clean": "rm -rf packages/*/node_modules packages/*/.nuxt packages/*/.output packages/*/dist node_modules",
-    "clean:docker": "docker compose -f docker-compose.dev.yml down -v"
+    "clean:docker": "docker compose -f docker-compose.dev.yml down -v",
+
+    "flow:feature": "node scripts/flow.js feature",
+    "flow:finish": "node scripts/flow.js finish",
+    "flow:release": "node scripts/flow.js release",
+    "flow:release:finish": "node scripts/flow.js release:finish",
+    "flow:hotfix": "node scripts/flow.js hotfix"
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
