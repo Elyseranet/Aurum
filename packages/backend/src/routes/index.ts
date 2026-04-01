@@ -2,6 +2,8 @@ import { Router } from 'express'
 import authRoutes from './auth.route'
 import accountRoutes from './account.route'
 import transactionRoutes from './transaction.route'
+import dashboardRoutes from './dashboard.route'
+import expensesRoutes from './expenses.route'
 
 const router = Router()
 
@@ -10,14 +12,20 @@ const router = Router()
  * tags:
  *   - name: Auth
  *     description: Authentification
+ *   - name: Dashboard
+ *     description: Tableau de bord
  *   - name: Accounts
  *     description: Comptes bancaires
  *   - name: Transactions
  *     description: Transactions
+ *   - name: Expenses
+ *     description: Analyse des dépenses
  */
 
 router.use('/auth', authRoutes)
+router.use('/dashboard', dashboardRoutes)
 router.use('/accounts', accountRoutes)
 router.use('/transactions', transactionRoutes)
+router.use('/expenses', expensesRoutes)
 
 export default router

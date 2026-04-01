@@ -1,0 +1,37 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: aurum-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: aurum_db
+      MYSQL_USER: aurum
+      MYSQL_PASSWORD: aurum
+    ports:
+      - "3306:3306"
+    volumes:
+      - aurum_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "aurum", "-paurum"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: aurum-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - aurum_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  aurum_mysql_data:
+  aurum_redis_data:

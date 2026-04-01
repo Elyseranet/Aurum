@@ -20,45 +20,32 @@ packages/
 
 ## Commandes
 
-### Installation
+| Commande | Description |
+|---|---|
+| `npm run setup` | Install + copie `.env.example → .env` |
+| `npm run start` | DB (Docker) + backend + frontend |
+| `npm run start:all` | DB + backend + frontend + desktop |
+| `npm run dev` | Backend + frontend (sans Docker) |
+| `npm run dev:all` | Backend + frontend + desktop |
+| `npm run dev:backend` | Backend seul — :4000 |
+| `npm run dev:frontend` | Frontend seul — :3000 |
+| `npm run dev:desktop` | Tauri (démarre le frontend auto) |
+| `npm run db:up` | Démarrer MySQL + Redis (Docker) |
+| `npm run db:stop` | Arrêter les containers (données conservées) |
+| `npm run db:down` | Arrêter + supprimer les containers |
+| `npm run db:reset` | Reset complet (supprime les volumes) |
+| `npm run db:logs` | Logs MySQL en temps réel |
+| `npm run build` | Build tous les packages |
+| `npm run build:backend` | Build backend |
+| `npm run build:frontend` | Build frontend |
+| `npm run build:desktop` | Build Tauri (.dmg sur macOS) |
+| `npm run lint` | Lint tous les packages |
+| `npm run typecheck` | Vérification TypeScript tous les packages |
+| `npm run test` | Tests tous les packages |
+| `npm run clean` | Supprimer node_modules + dossiers de build |
+| `npm run clean:docker` | Supprimer les volumes Docker |
 
-```bash
-# npm
-npm install
-
-# yarn
-yarn install
-```
-
-### Développement
-
-```bash
-# npm
-npm run dev               # backend + frontend en parallèle
-npm run dev:backend       # backend seul  — http://localhost:4000
-npm run dev:frontend      # frontend seul — http://localhost:3000
-npm run dev:desktop       # Tauri (démarre le frontend automatiquement)
-
-# yarn
-yarn dev
-yarn dev:backend
-yarn dev:frontend
-yarn dev:desktop
-```
-
-### Build
-
-```bash
-# npm
-npm run build:backend
-npm run build:frontend
-npm run build:desktop
-
-# yarn
-yarn build:backend
-yarn build:frontend
-yarn build:desktop
-```
+Toutes les commandes `npm run X` ont un équivalent `yarn X`.
 
 ### Workspace ciblé (avancé)
 
@@ -71,6 +58,13 @@ npm run test -w packages/frontend
 yarn workspace @aurum/backend dev
 yarn workspace @aurum/frontend test
 ```
+
+### Infrastructure Docker (`docker-compose.dev.yml`)
+
+| Service | Image | Port |
+|---|---|---|
+| `aurum-mysql` | mysql:8 | 3306 |
+| `aurum-redis` | redis:7-alpine | 6379 |
 
 ---
 

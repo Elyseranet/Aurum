@@ -36,43 +36,72 @@ packages/
 
 - Node.js >= 20
 - npm >= 10 ou yarn >= 1.22
-- MySQL >= 8
+- Docker + Docker Compose (pour la base de données)
 - Rust + Tauri CLI (pour le desktop uniquement)
 
-## Installation
+## Démarrage rapide
 
 ```bash
 git clone <repo-url>
 cd Aurum
 
-# npm
-npm install
+# 1. Installer les dépendances + copier .env
+npm run setup
+# yarn install && cp .env.example .env
 
-# yarn
-yarn install
+# 2. Éditer .env avec vos valeurs (JWT_SECRET au minimum)
 
-# Configurer les variables d'environnement
-cp .env.example .env
-# Éditer .env avec vos valeurs (DB_*, JWT_SECRET...)
+# 3. Démarrer la DB + backend + frontend en une commande
+npm run start
+yarn start
+```
+
+## Base de données (Docker)
+
+```bash
+# Démarrer MySQL + Redis
+npm run db:up
+yarn db:up
+
+# Arrêter (conserve les données)
+npm run db:stop
+yarn db:stop
+
+# Arrêter et supprimer les containers
+npm run db:down
+yarn db:down
+
+# Reset complet (supprime les volumes)
+npm run db:reset
+yarn db:reset
+
+# Voir les logs MySQL
+npm run db:logs
+yarn db:logs
 ```
 
 ## Développement
 
 ```bash
-# Backend + Frontend en parallèle
+# Tout démarrer (DB + backend + frontend)
+npm run start
+yarn start
+
+# Tout démarrer avec le desktop
+npm run start:all
+yarn start:all
+
+# Sans Docker — backend + frontend uniquement
 npm run dev
 yarn dev
 
-# Séparément — Backend (http://localhost:4000)
-npm run dev:backend
+# Séparément
+npm run dev:backend    # http://localhost:4000
+npm run dev:frontend   # http://localhost:3000
+npm run dev:desktop    # Tauri (démarre le frontend auto)
+
 yarn dev:backend
-
-# Séparément — Frontend (http://localhost:3000)
-npm run dev:frontend
 yarn dev:frontend
-
-# Desktop (démarre le frontend automatiquement)
-npm run dev:desktop
 yarn dev:desktop
 ```
 
@@ -91,8 +120,13 @@ yarn build:desktop
 ## Nettoyage
 
 ```bash
+# Supprimer node_modules et dossiers de build
 npm run clean
 yarn clean
+
+# Supprimer aussi les volumes Docker
+npm run clean:docker
+yarn clean:docker
 ```
 
 ## Base de données
@@ -129,11 +163,12 @@ Fichiers requis : `icons/32x32.png`, `icons/128x128.png`, `icons/128x128@2x.png`
 
 ## Roadmap
 
-### Phase 1 — MVP (en cours)
+### Phase 1 — MVP ✅
 - [x] Authentification (register / login / logout)
 - [x] Gestion des comptes bancaires
-- [x] Transactions
-- [ ] Dashboard avec graphiques
+- [x] Transactions (liste, filtres, pagination)
+- [x] Dashboard (patrimoine, évolution, allocation, transactions récentes)
+- [x] Dépenses (résumé, graphiques par catégorie)
 
 ### Phase 2
 - [ ] Investissements
