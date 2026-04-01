@@ -1,6 +1,6 @@
 {
   "name": "aurum",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Aurum — Plateforme de gestion de patrimoine",
   "workspaces": [
@@ -11,35 +11,28 @@
   },
   "scripts": {
     "setup": "npm install && cp -n .env.example .env || true",
-
     "dev": "concurrently --names \"API,WEB\" --prefix-colors \"yellow,cyan\" \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:all": "concurrently --names \"API,WEB,APP\" --prefix-colors \"yellow,cyan,magenta\" \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:desktop\"",
     "dev:backend": "npm run dev -w packages/backend",
     "dev:frontend": "npm run dev -w packages/frontend",
     "dev:desktop": "npm run dev -w packages/desktop",
-
     "build": "npm run build -ws",
     "build:backend": "npm run build -w packages/backend",
     "build:frontend": "npm run build -w packages/frontend",
     "build:desktop": "npm run build -w packages/desktop",
     "build:shared": "npm run build -w packages/shared",
-
     "lint": "npm run lint -ws --if-present",
     "typecheck": "npm run typecheck -ws --if-present",
     "test": "npm run test -ws --if-present",
-
     "db:up": "docker compose -f docker-compose.dev.yml up -d",
     "db:down": "docker compose -f docker-compose.dev.yml down",
     "db:stop": "docker compose -f docker-compose.dev.yml stop",
     "db:reset": "docker compose -f docker-compose.dev.yml down -v && docker compose -f docker-compose.dev.yml up -d",
     "db:logs": "docker compose -f docker-compose.dev.yml logs -f mysql",
-
     "start": "npm run db:up && npm run dev",
     "start:all": "npm run db:up && npm run dev:all",
-
     "clean": "rm -rf packages/*/node_modules packages/*/.nuxt packages/*/.output packages/*/dist node_modules",
     "clean:docker": "docker compose -f docker-compose.dev.yml down -v",
-
     "flow:feature": "node scripts/flow.js feature",
     "flow:finish": "node scripts/flow.js finish",
     "flow:release": "node scripts/flow.js release",

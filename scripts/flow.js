@@ -23,7 +23,7 @@ function runSilent(cmd) {
 }
 
 function getCurrentBranch() {
-  return runSilent('git branch --show-current')
+  return runSilent('git rev-parse --abbrev-ref HEAD')
 }
 
 function getRootVersion() {
