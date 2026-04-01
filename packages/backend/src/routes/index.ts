@@ -6,6 +6,7 @@ import dashboardRoutes from './dashboard.route'
 import expensesRoutes from './expenses.route'
 import assetRoutes from './asset.route'
 import subscriptionRoutes from './subscription.route'
+import notificationRoutes from './notification.route'
 
 const router = Router()
 
@@ -33,5 +34,6 @@ router.use('/transactions', transactionRoutes)
 router.use('/expenses', expensesRoutes)
 router.use('/assets', assetRoutes)
 router.use('/subscriptions', subscriptionRoutes)
+router.use('/notifications', notificationRoutes)
 
 export default router

@@ -1,5 +1,24 @@
 <script setup lang="ts">
 const uiStore = useUiStore()
+const { notifications, unreadCount, hasUnread, fetchNotifications, markAllRead, markOneRead, deleteOne } = useNotifications()
+
+const notifMenu = ref(false)
+
+onMounted(() => fetchNotifications())
+
+const NOTIF_COLORS: Record<string, string> = {
+  info: 'info',
+  success: 'success',
+  warning: 'warning',
+  alert: 'error',
+}
+
+const NOTIF_ICONS: Record<string, string> = {
+  info: 'mdi-information-outline',
+  success: 'mdi-check-circle-outline',
+  warning: 'mdi-alert-outline',
+  alert: 'mdi-bell-alert-outline',
+}
 </script>
 
 <template>
@@ -90,6 +109,75 @@ const uiStore = useUiStore()
       >
         <v-icon>{{ uiStore.theme === 'dark' ? 'mdi-weather-sunny' : 'mdi-weather-night' }}</v-icon>
       </v-btn>
+
+      <!-- Notification bell -->
+      <v-menu v-model="notifMenu" :close-on-content-click="false" max-width="380">
+        <template #activator="{ props }">
+          <v-btn icon v-bind="props" aria-label="Notifications" data-cy="notif-bell">
+            <v-badge
+              :content="unreadCount"
+              :model-value="hasUnread"
+              color="error"
+              floating
+            >
+              <v-icon>mdi-bell-outline</v-icon>
+            </v-badge>
+          </v-btn>
+        </template>
+
+        <v-card rounded="xl" min-width="340">
+          <v-card-title class="d-flex align-center justify-space-between pa-4 pb-2">
+            <span class="text-subtitle-1 font-weight-semibold">Notifications</span>
+            <v-btn
+              v-if="hasUnread"
+              variant="text"
+              size="small"
+              color="primary"
+              @click="markAllRead"
+            >
+              Tout marquer lu
+            </v-btn>
+          </v-card-title>
+
+          <v-divider />
+
+          <v-list v-if="notifications.length" lines="two" max-height="400" style="overflow-y: auto">
+            <v-list-item
+              v-for="n in notifications"
+              :key="n.id"
+              :class="{ 'opacity-60': n.isRead }"
+              rounded="lg"
+              @click="!n.isRead && markOneRead(n.id)"
+            >
+              <template #prepend>
+                <v-avatar :color="NOTIF_COLORS[n.type] ?? 'primary'" size="32" class="mr-2">
+                  <v-icon size="16">{{ NOTIF_ICONS[n.type] ?? 'mdi-bell' }}</v-icon>
+                </v-avatar>
+              </template>
+              <template #title>
+                <span class="text-body-2 font-weight-medium">{{ n.title }}</span>
+                <v-icon v-if="!n.isRead" size="8" color="primary" class="ml-1">mdi-circle</v-icon>
+              </template>
+              <template #subtitle>
+                <span class="text-caption">{{ n.message }}</span>
+              </template>
+              <template #append>
+                <v-btn
+                  icon="mdi-close"
+                  size="x-small"
+                  variant="text"
+                  :aria-label="$t('common.delete')"
+                  @click.stop="deleteOne(n.id)"
+                />
+              </template>
+            </v-list-item>
+          </v-list>
+
+          <div v-else class="pa-6 text-center text-medium-emphasis text-body-2">
+            Aucune notification
+          </div>
+        </v-card>
+      </v-menu>
     </v-app-bar>
 
     <v-main>
