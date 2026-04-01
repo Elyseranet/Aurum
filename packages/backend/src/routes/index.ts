@@ -4,6 +4,7 @@ import accountRoutes from './account.route'
 import transactionRoutes from './transaction.route'
 import dashboardRoutes from './dashboard.route'
 import expensesRoutes from './expenses.route'
+import assetRoutes from './asset.route'
 
 const router = Router()
 
@@ -20,6 +21,8 @@ const router = Router()
  *     description: Transactions
  *   - name: Expenses
  *     description: Analyse des dépenses
+ *   - name: Assets
+ *     description: Portefeuille d'investissements
  */
 
 router.use('/auth', authRoutes)
@@ -27,5 +30,6 @@ router.use('/dashboard', dashboardRoutes)
 router.use('/accounts', accountRoutes)
 router.use('/transactions', transactionRoutes)
 router.use('/expenses', expensesRoutes)
+router.use('/assets', assetRoutes)
 
 export default router

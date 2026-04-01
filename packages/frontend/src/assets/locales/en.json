@@ -94,5 +94,32 @@
     "totalDebit": "Total spent",
     "totalCredit": "Total received",
     "period": "Period"
+  },
+  "investments": {
+    "title": "Investments",
+    "portfolio": "Portfolio",
+    "totalValue": "Total value",
+    "addAsset": "Add investment",
+    "editAsset": "Edit investment",
+    "name": "Name",
+    "class": "Asset class",
+    "value": "Value",
+    "quantity": "Quantity",
+    "unitPrice": "Unit price",
+    "ticker": "Ticker",
+    "isin": "ISIN",
+    "classes": {
+      "equities": "Equities",
+      "bonds": "Bonds",
+      "real_estate": "Real estate",
+      "crypto": "Crypto",
+      "cash": "Cash",
+      "commodities": "Commodities",
+      "private_equity": "Private equity",
+      "other": "Other"
+    },
+    "allocation": "Allocation",
+    "noAssets": "No investments yet",
+    "noAssetsText": "Add your first investment to track your portfolio."
   }
 }

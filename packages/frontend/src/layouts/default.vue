@@ -48,6 +48,13 @@ const uiStore = useUiStore()
           rounded="lg"
           data-cy="nav-expenses"
         />
+        <v-list-item
+          prepend-icon="mdi-chart-line-variant"
+          :title="$t('nav.investments')"
+          to="/investments"
+          rounded="lg"
+          data-cy="nav-investments"
+        />
       </v-list>
 
       <template #append>
