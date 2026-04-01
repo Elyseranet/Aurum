@@ -170,10 +170,10 @@ Fichiers requis : `icons/32x32.png`, `icons/128x128.png`, `icons/128x128@2x.png`
 - [x] Dashboard (patrimoine, évolution, allocation, transactions récentes)
 - [x] Dépenses (résumé, graphiques par catégorie)
 
-### Phase 2
-- [ ] Investissements
-- [ ] Abonnements
-- [ ] Notifications
+### Phase 2 — v0.4.0 ✅
+- [x] Investissements — portefeuille d'actifs (actions, ETF, crypto, immobilier...) avec graphique de répartition et CRUD
+- [x] Abonnements — suivi des dépenses récurrentes avec coût mensuel/annuel calculé automatiquement
+- [x] Notifications — cloche in-app avec badge, panneau déroulant, marquer lu/supprimer
 
 ### Phase 3
 - [ ] IA & recommandations
