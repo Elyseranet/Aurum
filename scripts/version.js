@@ -27,7 +27,7 @@ const PACKAGES = [
 ]
 
 function getCurrentBranch() {
-  return execSync('git branch --show-current').toString().trim()
+  return execSync('git rev-parse --abbrev-ref HEAD').toString().trim()
 }
 
 function detectBumpType(branch) {
