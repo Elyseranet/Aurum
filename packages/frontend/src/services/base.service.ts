@@ -39,6 +39,14 @@ export class BaseService {
     return this.fetch<T>(url, { method: 'PUT', body })
   }
 
+  protected patch<T>(url: string, body?: unknown): Promise<T> {
+    return this.fetch<T>(url, { method: 'PATCH', body })
+  }
+
+  protected delete<T>(url: string): Promise<T> {
+    return this.fetch<T>(url, { method: 'DELETE' })
+  }
+
   protected del<T>(url: string): Promise<T> {
     return this.fetch<T>(url, { method: 'DELETE' })
   }
