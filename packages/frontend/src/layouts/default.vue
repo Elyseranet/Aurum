@@ -55,6 +55,13 @@ const uiStore = useUiStore()
           rounded="lg"
           data-cy="nav-investments"
         />
+        <v-list-item
+          prepend-icon="mdi-repeat"
+          :title="$t('nav.subscriptions')"
+          to="/subscriptions"
+          rounded="lg"
+          data-cy="nav-subscriptions"
+        />
       </v-list>
 
       <template #append>

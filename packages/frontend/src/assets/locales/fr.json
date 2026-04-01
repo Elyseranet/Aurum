@@ -95,6 +95,28 @@
     "totalCredit": "Total reçu",
     "period": "Période"
   },
+  "subscriptions": {
+    "title": "Abonnements",
+    "totalMonthly": "Coût mensuel",
+    "totalYearly": "Coût annuel",
+    "addSubscription": "Ajouter un abonnement",
+    "editSubscription": "Modifier l'abonnement",
+    "name": "Nom",
+    "amount": "Montant",
+    "billingCycle": "Fréquence",
+    "nextBillingDate": "Prochain prélèvement",
+    "category": "Catégorie",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "cycles": {
+      "weekly": "Hebdomadaire",
+      "monthly": "Mensuel",
+      "quarterly": "Trimestriel",
+      "yearly": "Annuel"
+    },
+    "noSubscriptions": "Aucun abonnement",
+    "noSubscriptionsText": "Ajoutez vos abonnements pour suivre vos dépenses récurrentes."
+  },
   "investments": {
     "title": "Investissements",
     "portfolio": "Portefeuille",

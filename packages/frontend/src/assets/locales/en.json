@@ -95,6 +95,28 @@
     "totalCredit": "Total received",
     "period": "Period"
   },
+  "subscriptions": {
+    "title": "Subscriptions",
+    "totalMonthly": "Monthly cost",
+    "totalYearly": "Yearly cost",
+    "addSubscription": "Add subscription",
+    "editSubscription": "Edit subscription",
+    "name": "Name",
+    "amount": "Amount",
+    "billingCycle": "Billing cycle",
+    "nextBillingDate": "Next billing date",
+    "category": "Category",
+    "active": "Active",
+    "inactive": "Inactive",
+    "cycles": {
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "yearly": "Yearly"
+    },
+    "noSubscriptions": "No subscriptions",
+    "noSubscriptionsText": "Add your subscriptions to track your recurring expenses."
+  },
   "investments": {
     "title": "Investments",
     "portfolio": "Portfolio",
