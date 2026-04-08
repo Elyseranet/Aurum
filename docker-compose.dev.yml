@@ -9,7 +9,7 @@ services:
       MYSQL_USER: aurum
       MYSQL_PASSWORD: aurum
     ports:
-      - "3306:3306"
+      - "4306:3306"
     volumes:
       - aurum_mysql_data:/var/lib/mysql
     healthcheck:
@@ -31,6 +31,16 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: aurum-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Web UI
+    logging:
+      driver: none
 
 volumes:
   aurum_mysql_data:

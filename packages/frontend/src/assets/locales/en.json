@@ -32,7 +32,21 @@
     "loginTitle": "Welcome back",
     "registerTitle": "Create your account",
     "loginSubtitle": "Sign in to manage your wealth",
-    "registerSubtitle": "Start tracking your wealth today"
+    "registerSubtitle": "Start tracking your wealth today",
+    "phone": "Phone number",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "Passwords do not match",
+    "registerViaEmail": "Email",
+    "registerViaPhone": "Phone",
+    "otpTitle": "Verify your identity",
+    "otpSubtitle": "Enter the 6-digit code sent to {destination}",
+    "otpCodeLabel": "Verification code",
+    "otpVerify": "Verify",
+    "otpResend": "Resend code",
+    "otpResendIn": "Resend in {seconds}s",
+    "otpResendSuccess": "A new code has been sent",
+    "otpChannelEmail": "Code sent by email",
+    "otpChannelPhone": "Code sent by SMS"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -55,10 +69,20 @@
   "accounts": {
     "title": "Accounts",
     "add": "Add account",
+    "addTitle": "Add an account",
+    "editTitle": "Edit account",
+    "accountName": "Account name",
+    "typeLabel": "Account type",
     "balance": "Balance",
+    "total": "Total balance",
     "lastSync": "Last sync",
     "institution": "Institution",
     "type": "Type",
+    "emptyTitle": "No accounts yet",
+    "emptyText": "Add your first account to start tracking your wealth.",
+    "created": "Account added",
+    "updated": "Account updated",
+    "deleted": "Account deleted",
     "types": {
       "checking": "Checking",
       "savings": "Savings",
@@ -154,5 +178,22 @@
     "allocation": "Allocation",
     "noAssets": "No investments yet",
     "noAssetsText": "Add your first investment to track your portfolio."
+  },
+  "settings": {
+    "profile": "Profile",
+    "security": "Security",
+    "preferences": "Preferences",
+    "account": "Account",
+    "theme": "Theme",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "language": "Language",
+    "plan": "Current plan",
+    "saveProfile": "Save profile",
+    "savePassword": "Change password",
+    "profileSaved": "Profile updated",
+    "passwordSaved": "Password changed successfully",
+    "currentPassword": "Current password",
+    "newPassword": "New password"
   }
 }

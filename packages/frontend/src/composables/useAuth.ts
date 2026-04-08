@@ -1,11 +1,17 @@
 import { authService } from '~/services/auth.service'
-import type { ILoginPayload, IRegisterPayload } from '@shared/interfaces'
+import type { ILoginPayload, IRegisterPayload, IRegistrationPendingResponse } from '@shared/interfaces'
 
 export function useAuth() {
   const authStore = useAuthStore()
+  const otpStore = useOtpStore()
   const uiStore = useUiStore()
   const { t } = useI18n()
   const loading = ref(false)
+
+  function handleOtpRedirect(data: IRegistrationPendingResponse) {
+    otpStore.setPending(data.registrationToken, data.channel, data.destination)
+    navigateTo('/auth/otp')
+  }
 
   async function login(payload: ILoginPayload) {
     loading.value = true
@@ -16,8 +22,13 @@ export function useAuth() {
         await navigateTo('/dashboard')
       }
     } catch (err: unknown) {
-      const message = (err as { data?: { errors?: Array<{ message: string }> } })?.data?.errors?.[0]?.message ?? t('common.error')
-      uiStore.showToast(message, 'error')
+      const error = err as { status?: number; data?: { data?: IRegistrationPendingResponse; errors?: Array<{ code?: string; message: string }> } }
+      const firstError = error?.data?.errors?.[0]
+      if (error?.status === 403 && firstError?.code === 'EMAIL_NOT_VERIFIED' && error?.data?.data) {
+        handleOtpRedirect(error.data.data)
+        return
+      }
+      uiStore.showToast(firstError?.message ?? t('common.error'), 'error')
     } finally {
       loading.value = false
     }
@@ -28,8 +39,7 @@ export function useAuth() {
     try {
       const res = await authService.register(payload)
       if (res.data) {
-        authStore.setSession(res.data.user, res.data.token)
-        await navigateTo('/dashboard')
+        handleOtpRedirect(res.data)
       }
     } catch (err: unknown) {
       const message = (err as { data?: { errors?: Array<{ message: string }> } })?.data?.errors?.[0]?.message ?? t('common.error')

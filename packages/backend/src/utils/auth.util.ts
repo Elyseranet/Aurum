@@ -7,6 +7,11 @@ export interface IJwtPayload {
   email: string
 }
 
+export interface IOtpJwtPayload {
+  sub: string
+  purpose: 'otp'
+}
+
 export async function signAuthToken(payload: IJwtPayload): Promise<string> {
   const expiresIn = process.env.JWT_EXPIRES_IN || '7d'
   return new SignJWT({ ...payload })
@@ -19,6 +24,33 @@ export async function signAuthToken(payload: IJwtPayload): Promise<string> {
 export async function verifyAuthToken(token: string): Promise<IJwtPayload> {
   const { payload } = await jwtVerify(token, getSecret())
   return payload as unknown as IJwtPayload
+}
+
+export async function signOtpToken(userId: string): Promise<string> {
+  return new SignJWT({ sub: userId, purpose: 'otp' })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setIssuedAt()
+    .setExpirationTime('10m')
+    .sign(getSecret())
+}
+
+export async function verifyOtpToken(token: string): Promise<IOtpJwtPayload> {
+  const { payload } = await jwtVerify(token, getSecret())
+  if (payload['purpose'] !== 'otp') throw new Error('Invalid token purpose')
+  return payload as unknown as IOtpJwtPayload
+}
+
+export function generateOtpCode(): string {
+  return String(Math.floor(100000 + Math.random() * 900000))
+}
+
+export function maskEmail(email: string): string {
+  const [local, domain] = email.split('@')
+  return `${local[0]}${'*'.repeat(Math.min(local.length - 1, 4))}@${domain}`
+}
+
+export function maskPhone(phone: string): string {
+  return phone.slice(0, -4).replace(/\d/g, '*') + phone.slice(-4)
 }
 
 export function isSuccess(statusCode: number): boolean {

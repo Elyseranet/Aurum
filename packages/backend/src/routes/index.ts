@@ -7,6 +7,8 @@ import expensesRoutes from './expenses.route'
 import assetRoutes from './asset.route'
 import subscriptionRoutes from './subscription.route'
 import notificationRoutes from './notification.route'
+import otpRoutes from './otp.route'
+import userRoutes from './user.route'
 
 const router = Router()
 
@@ -35,5 +37,7 @@ router.use('/expenses', expensesRoutes)
 router.use('/assets', assetRoutes)
 router.use('/subscriptions', subscriptionRoutes)
 router.use('/notifications', notificationRoutes)
+router.use('/otp', otpRoutes)
+router.use('/users', userRoutes)
 
 export default router

@@ -14,7 +14,7 @@ const swaggerOptions: swaggerJsdoc.Options = {
     },
     servers: [
       {
-        url: process.env.API_URL || 'http://localhost:4000',
+        url: process.env.API_URL || 'http://localhost:4001',
         description: 'Serveur de développement',
       },
     ],

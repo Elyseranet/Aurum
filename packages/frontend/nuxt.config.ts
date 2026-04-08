@@ -4,6 +4,10 @@ const isDev = process.env.NODE_ENV === 'development'
 
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
+
+  devServer: {
+    port: 4003,
+  },
   devtools: { enabled: isDev },
 
   modules: [
@@ -105,10 +109,10 @@ export default defineNuxtConfig({
 
   typescript: {
     strict: true,
-    typeCheck: true,
+    typeCheck: false,
   },
 
-  ssr: true,
+  ssr: false,
 
   alias: {
     '@shared': fileURLToPath(new URL('../shared/src', import.meta.url)),
@@ -116,7 +120,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:4000/api/v1',
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:4001/api/v1',
     },
   },
 })

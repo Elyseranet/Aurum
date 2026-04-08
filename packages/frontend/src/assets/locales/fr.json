@@ -32,7 +32,21 @@
     "loginTitle": "Bon retour",
     "registerTitle": "Créer votre compte",
     "loginSubtitle": "Connectez-vous pour gérer votre patrimoine",
-    "registerSubtitle": "Commencez à suivre votre patrimoine aujourd'hui"
+    "registerSubtitle": "Commencez à suivre votre patrimoine aujourd'hui",
+    "phone": "Numéro de téléphone",
+    "confirmPassword": "Confirmer le mot de passe",
+    "passwordMismatch": "Les mots de passe ne correspondent pas",
+    "registerViaEmail": "Email",
+    "registerViaPhone": "Téléphone",
+    "otpTitle": "Vérifiez votre identité",
+    "otpSubtitle": "Entrez le code à 6 chiffres envoyé à {destination}",
+    "otpCodeLabel": "Code de vérification",
+    "otpVerify": "Vérifier",
+    "otpResend": "Renvoyer le code",
+    "otpResendIn": "Renvoyer dans {seconds}s",
+    "otpResendSuccess": "Un nouveau code a été envoyé",
+    "otpChannelEmail": "Code envoyé par email",
+    "otpChannelPhone": "Code envoyé par SMS"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -55,10 +69,20 @@
   "accounts": {
     "title": "Comptes",
     "add": "Ajouter un compte",
+    "addTitle": "Ajouter un compte",
+    "editTitle": "Modifier le compte",
+    "accountName": "Nom du compte",
+    "typeLabel": "Type de compte",
     "balance": "Solde",
+    "total": "Solde total",
     "lastSync": "Dernière sync",
     "institution": "Établissement",
     "type": "Type",
+    "emptyTitle": "Aucun compte",
+    "emptyText": "Ajoutez votre premier compte pour commencer à suivre votre patrimoine.",
+    "created": "Compte ajouté",
+    "updated": "Compte mis à jour",
+    "deleted": "Compte supprimé",
     "types": {
       "checking": "Courant",
       "savings": "Épargne",
@@ -154,5 +178,22 @@
     "allocation": "Répartition",
     "noAssets": "Aucun investissement",
     "noAssetsText": "Ajoutez votre premier investissement pour suivre votre portefeuille."
+  },
+  "settings": {
+    "profile": "Profil",
+    "security": "Sécurité",
+    "preferences": "Préférences",
+    "account": "Compte",
+    "theme": "Thème",
+    "themeDark": "Sombre",
+    "themeLight": "Clair",
+    "language": "Langue",
+    "plan": "Plan actuel",
+    "saveProfile": "Enregistrer le profil",
+    "savePassword": "Changer le mot de passe",
+    "profileSaved": "Profil mis à jour",
+    "passwordSaved": "Mot de passe modifié avec succès",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe"
   }
 }

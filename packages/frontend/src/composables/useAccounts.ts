@@ -1,5 +1,5 @@
 import { accountService } from '~/services/account.service'
-import type { ICreateAccountPayload } from '@shared/interfaces'
+import type { ICreateAccountPayload, IUpdateAccountPayload } from '@shared/interfaces'
 
 export function useAccounts() {
   const accountStore = useAccountStore()
@@ -26,13 +26,35 @@ export function useAccounts() {
       const res = await accountService.create(payload)
       if (res.data) {
         accountStore.upsertAccount(res.data)
-        uiStore.showToast('Compte ajouté', 'success')
+        accountStore.totalBalance += res.data.balance
+        uiStore.showToast(t('accounts.created'), 'success')
+        return res.data
       }
-    } catch {
-      uiStore.showToast(t('common.error'), 'error')
+    } catch (err: unknown) {
+      const message = (err as { data?: { errors?: Array<{ message: string }> } })?.data?.errors?.[0]?.message ?? t('common.error')
+      uiStore.showToast(message, 'error')
     } finally {
       loading.value = false
     }
+    return null
+  }
+
+  async function updateAccount(id: string, payload: IUpdateAccountPayload) {
+    loading.value = true
+    try {
+      const res = await accountService.update(id, payload)
+      if (res.data) {
+        accountStore.upsertAccount(res.data)
+        uiStore.showToast(t('accounts.updated'), 'success')
+        return res.data
+      }
+    } catch (err: unknown) {
+      const message = (err as { data?: { errors?: Array<{ message: string }> } })?.data?.errors?.[0]?.message ?? t('common.error')
+      uiStore.showToast(message, 'error')
+    } finally {
+      loading.value = false
+    }
+    return null
   }
 
   async function deleteAccount(id: string) {
@@ -40,7 +62,7 @@ export function useAccounts() {
     try {
       await accountService.delete(id)
       accountStore.removeAccount(id)
-      uiStore.showToast('Compte supprimé', 'success')
+      uiStore.showToast(t('accounts.deleted'), 'success')
     } catch {
       uiStore.showToast(t('common.error'), 'error')
     } finally {
@@ -54,6 +76,7 @@ export function useAccounts() {
     loading,
     fetchAccounts,
     createAccount,
+    updateAccount,
     deleteAccount,
   }
 }

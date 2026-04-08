@@ -28,6 +28,9 @@ export interface ICreateAccountPayload {
 
 export interface IUpdateAccountPayload {
   name?: string
+  institutionName?: string
   balance?: number
+  currency?: string
+  iban?: string
   isActive?: boolean
 }

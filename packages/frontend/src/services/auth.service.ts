@@ -1,5 +1,5 @@
 import { BaseService } from './base.service'
-import type { IApiResponse, IAuthResponse, ILoginPayload, IRegisterPayload } from '@shared/interfaces'
+import type { IApiResponse, IAuthResponse, ILoginPayload, IRegisterPayload, IRegistrationPendingResponse } from '@shared/interfaces'
 
 class AuthService extends BaseService {
   constructor() {
@@ -11,7 +11,7 @@ class AuthService extends BaseService {
   }
 
   register(payload: IRegisterPayload) {
-    return this.post<IApiResponse<IAuthResponse>>('/register', payload)
+    return this.post<IApiResponse<IRegistrationPendingResponse>>('/register', payload)
   }
 
   logout() {

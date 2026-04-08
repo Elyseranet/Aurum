@@ -15,7 +15,7 @@ import { errorHandler, notFoundHandler, logMiddleware } from '@/middlewares'
 dotenv.config()
 
 const app: Application = express()
-const PORT = process.env.PORT || 4000
+const PORT = process.env.PORT || 4001
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -35,7 +35,7 @@ app.use(
     },
   })
 )
-app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:3000', credentials: true }))
+app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:4003', credentials: true }))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(cookieParser())
